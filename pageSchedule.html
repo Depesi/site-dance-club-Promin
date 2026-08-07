@@ -28,7 +28,7 @@
 								title="На головну"></a>
 						<div class="header__logo_name">
 							<span class="logo__name">Промінь</span>
-							Клуб спортивного танцю
+							Клуб спортивного бального танцю
 						</div>
 					</div>
 					<div class="menu__burger">
@@ -52,55 +52,21 @@
 				<section>
 					<h2 class="heading">Розклад занять</h2>
 					<div class="under__heading">
-						Тренування проходять за адресою – м.Чернівці, Театральна площа 5, Центральний Палац Культури,
-						велика дзеркальна зала (перший поверх). Для дітей віком до 7 років заняття проходять у залі
-						№13.
+						Тренування проходять за адресою – м.Чернівці, Театральна площа 5, Центральний Палац Культури.
 					</div>
 				</section>
 				<section class="shedule">
-					<table>
-						<tr>
-							<td class="dark-phone">Групи</td>
-							<td>Вівторок</td>
-							<td>Середа</td>
-							<td>Четвер</td>
-						</tr>
-						<tr>
-							<td class="dark-phone">Діти <br> 4 – 6 </td>
-							<td>17:30 – 19:00 <br> Зал №13</td>
-							<td>17:30 – 19:00 <br> Зал №13</td>
-							<td>17:30 – 19:00 <br> Зал №13</td>
-						</tr>
-						<tr>
-							<td class="dark-phone">Діти <br> 7 – 9 </td>
-							<td>15:30 – 17:00 </td>
-							<td>15:30 – 17:00 </td>
-							<td>15:30 – 17:00 </td>
-						</tr>
-						<tr>
-							<td class="dark-phone">Студія 1 <br> 10 – 12 </td>
-							<td>17:00 – 18:30 </td>
-							<td>17:00 – 18:30 </td>
-							<td>17:00 – 18:30 </td>
-						</tr>
-						<tr>
-							<td class="dark-phone">Студія 2 <br> 13 – 15 </td>
-							<td>18:30 – 20:00 </td>
-							<td>18:30 – 20:00 </td>
-							<td>18:30 – 20:00 </td>
-						</tr>
-						<tr>
-							<td class="dark-phone">Ансамбль <br> 16+ </td>
-							<td>20:00 – 21:30 </td>
-							<td>20:00 – 21:30 </td>
-							<td>20:00 – 21:30 </td>
-						</tr>
-					</table>
+					<ul class="shedule__list">
+						<li><span class="shedule__list_group">Молодша група</span> — Пн, Вт, Пт 18:00</li>
+						<li><span class="shedule__list_group">Старша група</span> — Ср, Пт, Сб 18:00</li>
+						<li><span class="shedule__list_group">Хобі клас</span> — Вт, Чт 19:00</li>
+					</ul>
+					<p class="shedule__note">Графік може змінюватись, а також відрізнятись у святкові дні.</p>
 				</section>
 				<section>
 					<div class="under__shedule">
 						<h3 class="under__shedule_heading">Субота та неділя</h3>
-						<span>В суботу та неділю члени клубу "Промінь" займаються за окремим графіком.</span>
+						<span>В суботу та неділю члени клубу «Промінь» займаються за індивідуальним графіком.</span>
 					</div>
 				</section>
 			</div>
@@ -114,15 +80,17 @@
 						</div>
 						<div class="footer__logo_text">
 							<p class="logo__name"> Промінь</p>
-							<p class="logo__club">Клуб спортивного танцю</p>
-							<p class="logo__copyright"> &copy; КСТ “Промінь”</p>
+							<p class="logo__club">Клуб спортивного бального танцю</p>
+							<p class="logo__copyright"> &copy; КСБТ “Промінь”</p>
 						</div>
 					</div>
 					<div class="footer__contacts">
-						<a href="mailto:promin7@ukr.net" class="footer__mail">promin7@ukr.net</a>
+						<a href="mailto:promin.cv.1996@gmail.com" class="footer__mail">promin.cv.1996@gmail.com</a>
 						<div class="footer__social">
-							<a href="https://www.instagram.com/_promin_life_/?hl=ru" target="_blank"><img
+							<a href="https://www.instagram.com/_promin_life_/" target="_blank" rel="noopener"><img
 									src="./icons/inst.svg" alt="Інстаграм" class="footer__social_item"></a>
+							<a href="https://t.me/s_tamara_v" target="_blank" rel="noopener"><img src="./icons/telegram.svg"
+									alt="Телеграм" class="footer__social_item"></a>
 						</div>
 					</div>
 				</div>
@@ -144,17 +112,29 @@
 					<label for="info__enter_name" class="info__enter_label">
 						<span class="info__over"> Ваше ім'я </span>
 
-						<input type="text" id="info__enter_name" class="info__enter" placeholder="Ім'я">
+						<input type="text" id="info__enter_name" name="name" autocomplete="name" class="info__enter" placeholder="Ім'я">
 					</label>
 				</div>
 				<div class="popup__info_enter">
 					<label for="info__enter_number" class="info__enter_label">
 						<span class="info__over"> Номер телефону </span>
 
-						<input type="text" id="info__enter_number" class="info__enter" placeholder="+380">
+						<input type="tel" id="info__enter_number" name="phone" autocomplete="tel" class="info__enter"
+							placeholder="+380 XX XXX XX XX" pattern="\+?[0-9\s\(\)\-]{9,18}">
 					</label>
 				</div>
 				<input type="submit" class="popup__info_submit" value="Відправити">
+				<div class="popup__contacts">
+					<span class="popup__contacts_title">Або зв’яжіться з нами напряму:</span>
+					<div class="popup__contacts_social">
+						<a href="https://www.instagram.com/_promin_life_?utm_source=site" target="_blank" rel="noopener"><img
+							src="./icons/inst.svg" alt="Інстаграм" class="popup__contacts_icon"></a>
+						<a href="https://t.me/s_tamara_v" target="_blank" rel="noopener"><img src="./icons/telegram.svg"
+							alt="Телеграм" class="popup__contacts_icon"></a>
+					</div>
+					<a href="tel:+380953370101" class="popup__contacts_link">+380 95 337 01 01</a>
+					<a href="mailto:promin.cv.1996@gmail.com" class="popup__contacts_link">promin.cv.1996@gmail.com</a>
+				</div>
 			</form>
 		</div>
 	</div>
