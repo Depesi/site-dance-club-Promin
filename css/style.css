@@ -126,12 +126,10 @@ input {
   visibility: hidden;
   -webkit-transition: all 0.8s;
   transition: all 0.8s;
-}
-
-@media (max-height: 500px) {
-  .popup__feedback {
-    overflow: auto;
-  }
+  /* Прокрутка потрібна завжди: після додавання блоку контактів вміст
+     попапу вищий за низькі екрани (iPhone SE тощо), і без цього нижні
+     посилання неможливо догортати. */
+  overflow-y: auto;
 }
 
 .popup__feedback.open {
@@ -289,6 +287,82 @@ input {
 @media (max-width: 340px) {
   .info__enter {
     font-size: 18px;
+  }
+}
+
+.popup__contacts {
+  margin: 0 20px;
+  padding: 20px 0;
+  border-top: 1px solid #dadada;
+  text-align: center;
+}
+
+.popup__contacts_title {
+  display: block;
+  font-size: 16px;
+  line-height: 22px;
+  margin-bottom: 12px;
+  color: #555;
+}
+
+/* Іконки в один ряд — так само, як у футері (.footer__social) */
+.popup__contacts_social {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  margin-bottom: 14px;
+}
+
+.popup__contacts_social a {
+  width: 44px;
+  height: 44px;
+  margin-right: 14px;
+}
+
+.popup__contacts_social a:last-child {
+  margin-right: 0;
+}
+
+.popup__contacts_icon {
+  width: 100%;
+  height: 100%;
+  -webkit-transition: 300ms;
+  transition: 300ms;
+}
+
+.popup__contacts_icon:hover {
+  -webkit-filter: drop-shadow(0px 0px 1px #4b69c5);
+          filter: drop-shadow(0px 0px 1px #4b69c5);
+}
+
+/* block, а не inline-block: інакше номер і пошта стали б в один рядок */
+.popup__contacts_link {
+  display: block;
+  font-size: 16px;
+  line-height: 22px;
+  color: #4b69c5;
+  word-break: break-word;
+  -webkit-transition: 300ms;
+  transition: 300ms;
+}
+
+.popup__contacts_link:hover {
+  color: #6b8fff;
+}
+
+.popup__contacts_link + .popup__contacts_link {
+  margin-top: 8px;
+}
+
+@media (max-width: 410px) {
+  .popup__contacts {
+    margin: 0 10px;
   }
 }
 
@@ -690,6 +764,102 @@ input {
 
 .fullscreen__map a:hover {
   background: #4b69c5;
+}
+
+.signup {
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin-top: 15px;
+}
+
+.signup__btn {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 22px;
+  color: #fff;
+  background: #4b69c5;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 35px;
+  cursor: pointer;
+  -webkit-transition: 300ms;
+  transition: 300ms;
+}
+
+.signup__btn:hover {
+  background: #6b8fff;
+}
+
+.signup__links {
+  /* Накладний список: .fullscreen__map відцентрований через
+     translateY(-50%), тому список у потоці розсував би блок і на
+     альбомних екранах наїжджав на логотип та стрілку вниз. */
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+  z-index: 2;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  -webkit-box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.35);
+          box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.signup__links[hidden] {
+  display: none;
+}
+
+.signup__links a {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  font-size: 16px;
+  line-height: 20px;
+  padding: 8px 12px;
+  background: transparent;
+  color: #000;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.signup__links a:hover {
+  background: #f0f0f0;
+}
+
+.signup__links a + a {
+  margin-top: 4px;
+}
+
+.signup__links_icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
 }
 
 .fullscreen__arrow_bottom {
@@ -1354,12 +1524,15 @@ input {
   }
 }
 
-.swiper-container {
+/* Ширина задається кореню слайдера (.image-slider — на ньому ініціалізується
+   Swiper), а НЕ .swiper-wrapper: цей клас Swiper використовує для внутрішньої
+   доріжки, і правило застосовувалось би двічі, звужуючи доріжку вужче за слайд. */
+.image-slider {
   width: 90%;
 }
 
 @media (max-width: 767px) {
-  .swiper-container {
+  .image-slider {
     width: 100%;
   }
 }
@@ -1639,6 +1812,13 @@ input {
 /* Страница ИСТОРИЯ*/
 .history__text {
   line-height: 26px;
+  /* тримає плаваюче фото всередині блоку */
+}
+
+.history__text::after {
+  content: "";
+  display: table;
+  clear: both;
 }
 
 .history__text p {
@@ -1674,44 +1854,20 @@ input {
   }
 }
 
-.history__text_top {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
-}
-
-@media (max-width: 991px) {
-  .history__text_top {
-    -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-        -ms-flex-direction: column;
-            flex-direction: column;
-  }
-}
-
-.text__top_p {
-  width: 55%;
-}
-
-@media (max-width: 991px) {
-  .text__top_p {
-    width: 100%;
-  }
-}
-
+/* Фото обтікається текстом. Раніше тут був flex-рядок «текст | фото»: фото було
+   вище за перші абзаци, тож рядок розтягувався під його висоту і між абзацами
+   лишалась порожнеча. З float такого не буває за будь-якої довжини тексту. */
 .text__top_img {
+  float: right;
   width: 40%;
+  margin: 0 0 20px 25px;
 }
 
 @media (max-width: 991px) {
   .text__top_img {
+    float: none;
     width: 66.666%;
-    -ms-flex-item-align: center;
-        -ms-grid-row-align: center;
-        align-self: center;
+    margin: 0 auto 20px;
   }
 }
 
@@ -1728,24 +1884,11 @@ input {
 }
 
 .text__top_img img {
+  display: block;
   width: 100%;
   -webkit-filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
           filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
   border-radius: 10px;
-}
-
-@media (max-width: 1140px) {
-  .text__top_img img {
-    -webkit-transform: translateY(11%);
-            transform: translateY(11%);
-  }
-}
-
-@media (max-width: 991px) {
-  .text__top_img img {
-    -webkit-transform: translate(0, 0);
-            transform: translate(0, 0);
-  }
 }
 
 /* /Страница ИСТОРИЯ*/
@@ -1811,24 +1954,26 @@ input {
   }
 }
 
-.president {
+/* Класи названі по людях, а не по ролях: роль може змінитись (президентом
+   став не той, хто був), і тоді клас із назвою ролі показує чуже фото. */
+.zoya {
   background: url("../img/Zoya.jpg") center top no-repeat;
 }
 
-.leader {
+.volodymyr {
   background: url("../img/Хоміцькмй_В_І-standard-scale-2_00x-gigapixel.jpeg") center top no-repeat;
 }
 
 .tamara {
-  background: url("../img/tamara-standard-scale-2_00x-gigapixel.jpg") center top no-repeat;
+  background: url("../img/tamara.jpg") center top no-repeat;
 }
 
 .myhailo {
-  background: url("../img/Misha-standard-scale-2_00x-gigapixel.jpg") center top no-repeat;
+  background: url("../img/misha.jpg") center top no-repeat;
 }
 
-.president,
-.leader,
+.zoya,
+.volodymyr,
 .tamara,
 .myhailo {
   background-size: contain;
@@ -1857,6 +2002,25 @@ input {
 
 @media (max-width: 424px) {
   .trainer__name {
+    text-align: center;
+  }
+}
+
+.trainer__dates {
+  font-size: 16px;
+  line-height: 22px;
+  color: #4b69c5;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 575px) {
+  .trainer__dates {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 424px) {
+  .trainer__dates {
     text-align: center;
   }
 }
@@ -1905,49 +2069,47 @@ input {
   }
 }
 
-.dark-phone {
-  background: #dadada;
-}
-
-.shedule table {
-  width: 100%;
-  text-align: center;
-  border-collapse: collapse;
+/* Таблицю розкладу замінено списком груп, тому
+   стилі .shedule table / td та .dark-phone видалено як мертві. */
+.shedule__list {
   font-weight: 500;
   font-size: 20px;
-  font-weight: 500;
+  line-height: 28px;
+}
+
+.shedule__list li {
+  padding: 14px 0;
+  border-bottom: 2px solid #6b8fff;
 }
 
 @media (max-width: 767px) {
-  .shedule table {
+  .shedule__list {
     font-size: 18px;
   }
 }
 
 @media (max-width: 375px) {
-  .shedule table {
+  .shedule__list {
     font-size: 16px;
   }
 }
 
-@media (max-width: 345px) {
-  .shedule table {
+.shedule__list_group {
+  font-weight: 600;
+  color: #4b69c5;
+}
+
+.shedule__note {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 24px;
+  font-style: italic;
+  color: #555;
+}
+
+@media (max-width: 500px) {
+  .shedule__note {
     font-size: 15px;
-  }
-}
-
-.shedule td {
-  border-right: 2px solid;
-  border-bottom: 2px solid;
-  border-color: #6b8fff;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-  height: 100px;
-}
-
-@media (max-width: 375px) {
-  .shedule td {
-    height: 85px;
   }
 }
 

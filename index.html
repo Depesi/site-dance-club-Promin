@@ -22,7 +22,7 @@
 	<!--ANIMATE CSS-->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 
-	<title>КСТ "Промінь"</title>
+	<title>КСБТ "Промінь"</title>
 </head>
 
 <body class="lock-padding">
@@ -34,7 +34,7 @@
 						<img src="./Logo/DANCE_Remake.png" class="logo__picture" alt="Лого">
 						<div class="fullscreen__top_name">
 							<span class="logo__name">Промінь</span>
-							Клуб спортивного танцю
+							Клуб спортивного бального танцю
 						</div>
 					</div>
 					<div class="menu__burger">
@@ -54,9 +54,19 @@
 				<div class="fullscreen__map">
 					<span> Наш клуб знаходиться у <br> місті Чернівці,
 						Театральна площа, 5 </span>
-					<a href=" https://www.google.com/maps/place/Театральная+пл.,+5,+Черновцы,+Черновицкая+область,+58000/@48.2921409,25.9312838,19z/data=!4m5!3m4!1s0x47340899697992f7:0x584660a29621e325!8m2!3d48.2921469!4d25.9316287"
-						target="_blank"> Перейти на карту
+					<a href="https://www.google.com/maps/search/?api=1&amp;query=48.2921469%2C25.9316287" target="_blank"
+						rel="noopener"> Перейти на карту
 					</a>
+					<div class="signup">
+						<button type="button" class="signup__btn" aria-expanded="false"
+							aria-controls="signup__links">Записатись</button>
+						<div class="signup__links" id="signup__links" hidden>
+							<a href="https://www.instagram.com/_promin_life_?utm_source=site" target="_blank" rel="noopener"><img
+									src="./icons/inst.svg" alt="" class="signup__links_icon">Instagram</a>
+							<a href="https://t.me/s_tamara_v" target="_blank" rel="noopener"><img src="./icons/telegram.svg" alt=""
+									class="signup__links_icon">Telegram</a>
+						</div>
+					</div>
 				</div>
 				<span class="fullscreen__arrow_bottom">
 					<a href="#arrow"><img src="./icons/arrow_bottom.png" alt="Вниз"></a>
@@ -70,13 +80,13 @@
 					<div class="about__club_row">
 						<div class="about__club_text">
 							<p>
-								Ансамбль спортивного-бального танцю «Промінь» створено в 1975 році на базі гуртка
+								Ансамбль спортивного-бального танцю «Промінь» створено в 1972 році на базі гуртка
 								бального танцю ЦПК м. Чернівці. Засновниками колективу стали Зоя та Володимир Хоміцькі.
 								Учасниками ансамблю є діти та молодь із м. Чернівці та околиць. «Промінь» дуже швидко
 								став значною подією в мистецькому житті міста. За багатогранну творчу діяльність в
 								Україні та за кордоном у 1984 році отримав звання «народний аматорський колектив».
-								Постійна участь ансамблю «Промінь» у Чемпіонаті та Кубкy України, престижних міжнародних
-								фестивалях сприяла розвитку цього жанру художньої творчості серед чернівчан. За 45 років
+								Постійна участь ансамблю «Промінь» у Чемпіонаті та Кубку України, престижних міжнародних
+								фестивалях сприяла розвитку цього жанру художньої творчості серед чернівчан. За понад 50 років
 								існування школу ансамблю пройшло більше 20 тисяч дітей та молоді м. Чернівці. В
 								атмосфері «Променя» виросло 160 кандидатів та 10 майстрів спорту України. Кращі з них
 								сьогодні працюють педагогами і тренерами в Україні та за кордоном.
@@ -86,17 +96,17 @@
 						</div>
 						<div class="about__club_img">
 							<img src="./img/about_club-standard-scale-2_00x-gigapixel.jpg" alt="Chernivtsi Open 2019">
-							<figcaption>Сhernivtsi Open - 2021 рік</figcaption>
+							<figcaption>Chernivtsi Open - 2021 рік</figcaption>
 						</div>
 					</div>
 				</div>
 			</section>
 			<section class="news__club">
 				<div class="container">
-					<h2 class="heading">Останні новини</h2>
+					<h2 class="heading">Новини</h2>
 					<div class="news-club__row">
 						<div class="news-club__item">
-							<img class="news-club__item_img" src="./photos_news/obuv.jpg" />
+							<img class="news-club__item_img" src="./photos_news/obuv.jpg" alt="Закриття сезону" />
 
 							<div class="news-club__item_text">
 								<div class="news-club__item_heading">
@@ -116,7 +126,7 @@
 
 						<div class="news-club__item">
 
-							<img class="news-club__item_img" src="./photos_news/cup.jpg" />
+							<img class="news-club__item_img" src="./photos_news/cup.jpg" alt="Турнір RATUSHA-2021" />
 
 							<div class="news-club__item_text">
 								<div class="news-club__item_heading">
@@ -135,7 +145,7 @@
 						</div>
 
 						<div class="news-club__item">
-							<img class="news-club__item_img" src="./photos_news/dancing-couple.jpg" />
+							<img class="news-club__item_img" src="./photos_news/dancing-couple.jpg" alt="Початок тренувань" />
 							<div class="news-club__item_text">
 								<div class="news-club__item_heading">
 									Початок тренувань
@@ -205,7 +215,7 @@
 			<section class="swiper">
 				<div class="container">
 					<!--СЛАЙДЕР-->
-					<div class="image-slider swiper-wrapper">
+					<div class="image-slider">
 						<div class="image-slider__wrapper swiper-wrapper">
 							<div class="image-slider__slide swiper-slide">
 								<div class="image-slider__image">
@@ -267,15 +277,17 @@
 						</div>
 						<div class="footer__logo_text">
 							<p class="logo__name"> Промінь</p>
-							<p class="logo__club">Клуб спортивного танцю</p>
-							<p class="logo__copyright"> &copy; КСТ “Промінь”</p>
+							<p class="logo__club">Клуб спортивного бального танцю</p>
+							<p class="logo__copyright"> &copy; КСБТ “Промінь”</p>
 						</div>
 					</div>
 					<div class="footer__contacts">
-						<a href="mailto:promin7@ukr.net" class="footer__mail">promin7@ukr.net</a>
+						<a href="mailto:promin.cv.1996@gmail.com" class="footer__mail">promin.cv.1996@gmail.com</a>
 						<div class="footer__social">
-							<a href="https://www.instagram.com/_promin_life_/?hl=ru" target="_blank"><img
+							<a href="https://www.instagram.com/_promin_life_/" target="_blank" rel="noopener"><img
 									src="./icons/inst.svg" alt="Інстаграм" class="footer__social_item"></a>
+							<a href="https://t.me/s_tamara_v" target="_blank" rel="noopener"><img src="./icons/telegram.svg"
+									alt="Телеграм" class="footer__social_item"></a>
 						</div>
 					</div>
 				</div>
@@ -296,17 +308,28 @@
 				<div class="popup__info_enter">
 					<label for="info__enter_name" class="info__enter_label">
 						<span class="info__over"> Ваше ім'я </span>
-						<input type="text" id="info__enter_name" class="info__enter" placeholder="Ім'я">
+						<input type="text" id="info__enter_name" name="name" autocomplete="name" class="info__enter" placeholder="Ім'я">
 					</label>
 				</div>
 				<div class="popup__info_enter">
 					<label for="info__enter_number" class="info__enter_label">
 						<span class="info__over"> Номер телефону </span>
-						<input type="tel" id="info__enter_number" class="info__enter" placeholder="0XX..."
-							pattern="0[0-9]{9}">
+						<input type="tel" id="info__enter_number" name="phone" autocomplete="tel" class="info__enter"
+							placeholder="+380 XX XXX XX XX" pattern="\+?[0-9\s\(\)\-]{9,18}">
 					</label>
 				</div>
 				<input type="submit" class="popup__info_submit" value="Відправити">
+				<div class="popup__contacts">
+					<span class="popup__contacts_title">Або зв’яжіться з нами напряму:</span>
+					<div class="popup__contacts_social">
+						<a href="https://www.instagram.com/_promin_life_?utm_source=site" target="_blank" rel="noopener"><img
+							src="./icons/inst.svg" alt="Інстаграм" class="popup__contacts_icon"></a>
+						<a href="https://t.me/s_tamara_v" target="_blank" rel="noopener"><img src="./icons/telegram.svg"
+							alt="Телеграм" class="popup__contacts_icon"></a>
+					</div>
+					<a href="tel:+380953370101" class="popup__contacts_link">+380 95 337 01 01</a>
+					<a href="mailto:promin.cv.1996@gmail.com" class="popup__contacts_link">promin.cv.1996@gmail.com</a>
+				</div>
 			</form>
 		</div>
 	</div>
@@ -334,6 +357,7 @@
 	<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
 	<script src="js/slider.js"></script>
 	<script src="js/popup.js"></script>
+	<script src="js/signup.js"></script>
 
 </body>
 

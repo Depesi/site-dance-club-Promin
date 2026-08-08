@@ -44,9 +44,10 @@
 	opacity: 0;
 	visibility: hidden;
 	transition: all 0.8s;
-	@media (max-height: 500px) {
-		overflow: auto;
-	}
+	/* Прокрутка потрібна завжди: після додавання блоку контактів вміст
+	   попапу вищий за низькі екрани (iPhone SE тощо), і без цього нижні
+	   посилання неможливо догортати. */
+	overflow-y: auto;
 
 	&.open {
 		opacity: 1;
@@ -166,6 +167,71 @@
 
 	@media (max-width: 340px) {
 		font-size: 18px;
+	}
+}
+
+.popup__contacts {
+	margin: 0 20px;
+	padding: 20px 0;
+	border-top: 1px solid #dadada;
+	text-align: center;
+
+	&_title {
+		display: block;
+		font-size: 16px;
+		line-height: 22px;
+		margin-bottom: 12px;
+		color: #555;
+	}
+
+	/* Іконки в один ряд — так само, як у футері (.footer__social) */
+	&_social {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 14px;
+
+		& a {
+			width: 44px;
+			height: 44px;
+			margin-right: 14px;
+
+			&:last-child {
+				margin-right: 0;
+			}
+		}
+	}
+
+	&_icon {
+		width: 100%;
+		height: 100%;
+		transition: 300ms;
+
+		&:hover {
+			filter: drop-shadow(0px 0px 1px $dark_main_clr);
+		}
+	}
+
+	/* block, а не inline-block: інакше номер і пошта стали б в один рядок */
+	&_link {
+		display: block;
+		font-size: 16px;
+		line-height: 22px;
+		color: $dark_main_clr;
+		word-break: break-word;
+		transition: 300ms;
+
+		&:hover {
+			color: $main_clr;
+		}
+
+		& + & {
+			margin-top: 8px;
+		}
+	}
+
+	@media (max-width: 410px) {
+		margin: 0 10px;
 	}
 }
 
@@ -448,6 +514,85 @@
 		transition: 300ms;
 		&:hover {
 			background: $dark_main_clr;
+		}
+	}
+}
+
+.signup {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 15px;
+
+	&__btn {
+		font-family: $main_font;
+		font-weight: 500;
+		font-size: 18px;
+		line-height: 22px;
+		color: $white;
+		background: $dark_main_clr;
+		border: none;
+		border-radius: 30px;
+		padding: 12px 35px;
+		cursor: pointer;
+		transition: 300ms;
+
+		&:hover {
+			background: $main_clr;
+		}
+	}
+
+	&__links {
+		/* Накладний список: .fullscreen__map відцентрований через
+		   translateY(-50%), тому список у потоці розсував би блок і на
+		   альбомних екранах наїжджав на логотип та стрілку вниз. */
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		margin-top: 10px;
+		padding: 10px;
+		background: rgba(255, 255, 255, 0.95);
+		border-radius: 12px;
+		box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.35);
+
+		/* display:flex вище гасить атрибут hidden — повертаємо його дію. */
+		&[hidden] {
+			display: none;
+		}
+
+		/* .fullscreen__map & a робить із посилань сині «пігулки», а іконки
+		   залиті тим самим синім і на такому фоні зникають — тому тут фон
+		   прозорий, а текст темний. */
+		& a {
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+			font-size: 16px;
+			line-height: 20px;
+			padding: 8px 12px;
+			background: transparent;
+			color: $black;
+			border-radius: 8px;
+			white-space: nowrap;
+
+			&:hover {
+				background: $background;
+			}
+
+			& + a {
+				margin-top: 4px;
+			}
+		}
+
+		&_icon {
+			width: 22px;
+			height: 22px;
+			margin-right: 8px;
 		}
 	}
 }
@@ -881,7 +1026,10 @@
 		}
 	}
 }
-.swiper-wrapper {
+/* Ширина задається кореню слайдера (.image-slider — на ньому ініціалізується
+   Swiper), а НЕ .swiper-wrapper: цей клас Swiper використовує для внутрішньої
+   доріжки, і правило застосовувалось би двічі, звужуючи доріжку вужче за слайд. */
+.image-slider {
 	width: 90%;
 	@media (max-width: 767px) {
 		width: 100%;
@@ -1068,6 +1216,12 @@
 /* Страница ИСТОРИЯ*/
 .history__text {
 	line-height: 26px;
+	/* тримає плаваюче фото всередині блоку */
+	&::after {
+		content: "";
+		display: table;
+		clear: both;
+	}
 	& p {
 		margin-bottom: 15px;
 	}
@@ -1091,27 +1245,19 @@
 		margin-bottom: 10px;
 	}
 }
-.history__text_top {
-	display: flex;
-	justify-content: space-between;
-
-	@media (max-width: 991px) {
-		flex-direction: column;
-	}
-}
-
+/* Фото обтікається текстом. Раніше тут був flex-рядок «текст | фото»: фото було
+   вище за перші абзаци, тож рядок розтягувався під його висоту і між абзацами
+   лишалась порожнеча. З float такого не буває за будь-якої довжини тексту. */
 .text__top {
-	&_p {
-		width: 55%;
-		@media (max-width: 991px) {
-			width: 100%;
-		}
-	}
 	&_img {
+		float: right;
 		width: 40%;
+		margin: 0 0 20px 25px;
+
 		@media (max-width: 991px) {
+			float: none;
 			width: 66.666%;
-			align-self: center;
+			margin: 0 auto 20px;
 		}
 		@media (max-width: 767px) {
 			width: 75%;
@@ -1120,16 +1266,10 @@
 			width: 90%;
 		}
 		& img {
+			display: block;
 			width: 100%;
 			filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
 			border-radius: 10px;
-
-			@media (max-width: 1140px) {
-				transform: translateY(11%);
-			}
-			@media (max-width: 991px) {
-				transform: translate(0, 0);
-			}
 		}
 	}
 }
@@ -1179,21 +1319,23 @@
 	}
 }
 
-.president {
+/* Класи названі по людях, а не по ролях: роль може змінитись (президентом
+   став не той, хто був), і тоді клас із назвою ролі показує чуже фото. */
+.zoya {
 	background: url("../img/Zoya.jpg") center top no-repeat;
 }
-.leader {
+.volodymyr {
 	background: url("../img/Хоміцькмй_В_І-standard-scale-2_00x-gigapixel.jpeg") center top no-repeat;
 }
 .tamara {
-	background: url("../img/tamara-standard-scale-2_00x-gigapixel.jpg") center top no-repeat;
+	background: url("../img/tamara.jpg") center top no-repeat;
 }
 .myhailo {
-	background: url("../img/Misha-standard-scale-2_00x-gigapixel.jpg") center top no-repeat;
+	background: url("../img/misha.jpg") center top no-repeat;
 }
 
-.president,
-.leader,
+.zoya,
+.volodymyr,
 .tamara,
 .myhailo {
 	background-size: contain;
@@ -1211,6 +1353,19 @@
 	}
 	@media (max-width: 500px) {
 		font-size: 20px;
+	}
+	@media (max-width: 424px) {
+		text-align: center;
+	}
+}
+.trainer__dates {
+	font-size: 16px;
+	line-height: 22px;
+	color: $dark_main_clr;
+	margin-bottom: 10px;
+
+	@media (max-width: 575px) {
+		font-size: 15px;
 	}
 	@media (max-width: 424px) {
 		text-align: center;
@@ -1250,36 +1405,38 @@
 		line-height: 24px;
 	}
 }
-.dark-phone {
-	background: #dadada;
-}
-.shedule {
-	& table {
-		width: 100%;
-		text-align: center;
-		border-collapse: collapse;
-		font-weight: 500;
-		font-size: 20px;
-		font-weight: 500;
-		@media (max-width: 767px) {
-			font-size: 18px;
-		}
-		@media (max-width: 375px) {
-			font-size: 16px;
-		}
-		@media (max-width: 345px) {
-			font-size: 15px;
-		}
+/* Таблицю розкладу замінено списком груп, тому
+   стилі .shedule table / td та .dark-phone видалено як мертві. */
+.shedule__list {
+	font-weight: 500;
+	font-size: 20px;
+	line-height: 28px;
+
+	& li {
+		padding: 14px 0;
+		border-bottom: 2px solid $main_clr;
 	}
-	& td {
-		border-right: 2px solid;
-		border-bottom: 2px solid;
-		border-color: $main_clr;
-		box-sizing: border-box;
-		height: 100px;
-		@media (max-width: 375px) {
-			height: 85px;
-		}
+
+	@media (max-width: 767px) {
+		font-size: 18px;
+	}
+	@media (max-width: 375px) {
+		font-size: 16px;
+	}
+}
+.shedule__list_group {
+	font-weight: 600;
+	color: $dark_main_clr;
+}
+.shedule__note {
+	margin-top: 15px;
+	font-size: 16px;
+	line-height: 24px;
+	font-style: italic;
+	color: #555;
+
+	@media (max-width: 500px) {
+		font-size: 15px;
 	}
 }
 /* /Страница РАСПИСАНИЯ*/
